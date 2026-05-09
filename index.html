@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-A-S-Y Prompt Generator สำหรับสื่อการสอน</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f3f4f6;
+        }
+        /* Custom scrollbar for textarea */
+        textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 4px;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        textarea::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen pb-12">
+
+    <div class="max-w-4xl mx-auto px-4 pt-10">
+        <!-- Header -->
+        <div class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-blue-600 mb-3 flex items-center justify-center gap-3">
+                <i data-lucide="sparkles" class="w-8 h-8"></i>
+                E-A-S-Y Prompt Generator
+            </h1>
+            <p class="text-gray-600 text-lg">ระบุความต้องการสร้าง Interactive Educational Game</p>
+        </div>
+
+        <form id="promptForm" class="space-y-6">
+            
+            <!-- 1. [E] Explain -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="bg-blue-50 px-6 py-4 border-b border-blue-100 flex items-center gap-3">
+                    <span class="bg-blue-600 text-white font-bold w-8 h-8 rounded-full flex items-center justify-center">E</span>
+                    <h2 class="text-xl font-semibold text-blue-800">Explain: รูปแบบทรัพยากรที่ต้องการ</h2>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <label class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="explain" value="เกมตอบคำถามแบบอินเทอร์แอคทีฟ (Interactive Quiz Game)" class="w-5 h-5 text-blue-600 focus:ring-blue-500" required>
+                            <span>เกมตอบคำถามแบบอินเทอร์แอคทีฟ</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="explain" value="ใบงาน/แบบฝึกหัด (Worksheet)" class="w-5 h-5 text-blue-600 focus:ring-blue-500">
+                            <span>ใบงาน/แบบฝึกหัด (Worksheet)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="explain" value="สื่อนำเสนอการสอน (Presentation Slides)" class="w-5 h-5 text-blue-600 focus:ring-blue-500">
+                            <span>สื่อนำเสนอการสอน (Presentation Slides)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="explain" value="อินโฟกราฟิกสรุปบทเรียน (Infographic)" class="w-5 h-5 text-blue-600 focus:ring-blue-500">
+                            <span>อินโฟกราฟิกสรุปบทเรียน (Infographic)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="explain" value="บัตรคำศัพท์ (Flashcards)" class="w-5 h-5 text-blue-600 focus:ring-blue-500">
+                            <span>บัตรคำศัพท์ (Flashcards)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="explain" value="แผนการจัดการเรียนรู้ (Lesson Plan)" class="w-5 h-5 text-blue-600 focus:ring-blue-500">
+                            <span>แผนการจัดการเรียนรู้ (Lesson Plan)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="explain" value="บอร์ดเกมการศึกษา (Educational Board Game)" class="w-5 h-5 text-blue-600 focus:ring-blue-500">
+                            <span>บอร์ดเกมการศึกษา (Educational Board Game)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="explain" value="บทเรียนอิเล็กทรอนิกส์ (E-Learning/Microlearning)" class="w-5 h-5 text-blue-600 focus:ring-blue-500">
+                            <span>บทเรียนอิเล็กทรอนิกส์ (E-Learning)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="explain" value="ใบความรู้/เอกสารประกอบการเรียน (Study Guide/Handout)" class="w-5 h-5 text-blue-600 focus:ring-blue-500">
+                            <span>ใบความรู้/เอกสารประกอบการเรียน (Study Guide)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="explain" value="นิทาน/เรื่องสั้นประกอบการสอน (Educational Story)" class="w-5 h-5 text-blue-600 focus:ring-blue-500">
+                            <span>นิทาน/เรื่องสั้นประกอบการสอน (Story)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="explain" value="คู่มือการทดลอง/กิจกรรม (Activity/Experiment Guide)" class="w-5 h-5 text-blue-600 focus:ring-blue-500">
+                            <span>คู่มือการทดลอง/กิจกรรม (Activity Guide)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="explain" value="สถานการณ์จำลอง/บทบาทสมมติ (Role-play Scenario)" class="w-5 h-5 text-blue-600 focus:ring-blue-500">
+                            <span>สถานการณ์จำลอง/บทบาทสมมติ (Role-play)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="explain" value="แบบทดสอบประเมินผล (Assessment/Exam)" class="w-5 h-5 text-blue-600 focus:ring-blue-500">
+                            <span>แบบทดสอบประเมินผล (Assessment/Exam)</span>
+                        </label>
+                        <div class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 focus-within:ring-1 focus-within:ring-blue-500 focus-within:border-blue-500 transition">
+                            <input type="radio" name="explain" value="other" id="explainOtherRadio" class="w-5 h-5 text-blue-600 focus:ring-blue-500">
+                            <span class="whitespace-nowrap">อื่นๆ:</span>
+                            <input type="text" id="explainOtherText" class="w-full border-none focus:ring-0 p-0 text-gray-700 bg-transparent" placeholder="ระบุรูปแบบที่ต้องการ" onclick="document.getElementById('explainOtherRadio').checked = true;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. [A] Assign -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="bg-green-50 px-6 py-4 border-b border-green-100 flex items-center gap-3">
+                    <span class="bg-green-600 text-white font-bold w-8 h-8 rounded-full flex items-center justify-center">A</span>
+                    <h2 class="text-xl font-semibold text-green-800">Assign: วิชาและระดับชั้น</h2>
+                </div>
+                <div class="p-6 grid md:grid-cols-2 gap-8">
+                    <!-- วิชา -->
+                    <div>
+                        <h3 class="font-medium text-gray-700 mb-3 border-b pb-2">กลุ่มวิชา</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="subject" value="ภาษาไทย / ภาษาต่างประเทศ" class="w-4 h-4 text-green-600 focus:ring-green-500" required>
+                                <span>ภาษาไทย / ภาษาต่างประเทศ</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="subject" value="คณิตศาสตร์" class="w-4 h-4 text-green-600 focus:ring-green-500">
+                                <span>คณิตศาสตร์</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="subject" value="วิทยาศาสตร์และเทคโนโลยี" class="w-4 h-4 text-green-600 focus:ring-green-500">
+                                <span>วิทยาศาสตร์และเทคโนโลยี</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="subject" value="สังคมศึกษา/ประวัติศาสตร์" class="w-4 h-4 text-green-600 focus:ring-green-500">
+                                <span>สังคมศึกษา/ประวัติศาสตร์</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="subject" value="ศิลปะ/ดนตรี/พลศึกษา" class="w-4 h-4 text-green-600 focus:ring-green-500">
+                                <span>ศิลปะ/ดนตรี/พลศึกษา</span>
+                            </label>
+                            <div class="flex items-center space-x-2 mt-1">
+                                <input type="radio" name="subject" value="other" id="subjectOtherRadio" class="w-4 h-4 text-green-600 focus:ring-green-500">
+                                <span class="whitespace-nowrap">อื่นๆ:</span>
+                                <input type="text" id="subjectOtherText" class="w-full border-b border-gray-300 focus:border-green-500 focus:ring-0 p-1 text-sm bg-transparent" placeholder="ระบุวิชา" onclick="document.getElementById('subjectOtherRadio').checked = true;">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ระดับชั้น -->
+                    <div>
+                        <h3 class="font-medium text-gray-700 mb-3 border-b pb-2">ระดับชั้น</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="grade" value="ปฐมวัย (อนุบาล)" class="w-4 h-4 text-green-600 focus:ring-green-500" required>
+                                <span>ปฐมวัย (อนุบาล)</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="grade" value="ประถมศึกษาตอนต้น (ป.1-3)" class="w-4 h-4 text-green-600 focus:ring-green-500">
+                                <span>ประถมศึกษาตอนต้น (ป.1-3)</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="grade" value="ประถมศึกษาตอนปลาย (ป.4-6)" class="w-4 h-4 text-green-600 focus:ring-green-500">
+                                <span>ประถมศึกษาตอนปลาย (ป.4-6)</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="grade" value="มัธยมศึกษาตอนต้น (ม.1-3)" class="w-4 h-4 text-green-600 focus:ring-green-500">
+                                <span>มัธยมศึกษาตอนต้น (ม.1-3)</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="grade" value="มัธยมศึกษาตอนปลาย (ม.4-6)" class="w-4 h-4 text-green-600 focus:ring-green-500">
+                                <span>มัธยมศึกษาตอนปลาย (ม.4-6)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. [S] Specify -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="bg-orange-50 px-6 py-4 border-b border-orange-100 flex items-center gap-3">
+                    <span class="bg-orange-500 text-white font-bold w-8 h-8 rounded-full flex items-center justify-center">S</span>
+                    <h2 class="text-xl font-semibold text-orange-800">Specify: เนื้อหาและรูปแบบคำถาม</h2>
+                </div>
+                <div class="p-6 space-y-6">
+                    <div>
+                        <label for="topic" class="block font-medium text-gray-700 mb-2">หัวข้อบทเรียน <span class="text-gray-400 font-normal text-sm">(ระบุชื่อเรื่อง เช่น "วงจรชีวิตผีเสื้อ", "การบวกเลขทศนิยม")</span></label>
+                        <input type="text" id="topic" class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition" placeholder="พิมพ์หัวข้อบทเรียนที่นี่..." required>
+                    </div>
+
+                    <div>
+                        <h3 class="font-medium text-gray-700 mb-3">รูปแบบคำถามที่ต้องการ (เลือกได้มากกว่า 1 ข้อ)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer">
+                                <input type="checkbox" name="qType" value="ปรนัย 4 ตัวเลือก (Multiple Choice)" class="w-5 h-5 rounded text-orange-500 focus:ring-orange-500">
+                                <span>ปรนัย 4 ตัวเลือก (Multiple Choice)</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer">
+                                <input type="checkbox" name="qType" value="เติมคำลงในช่องว่าง (Fill in the blanks)" class="w-5 h-5 rounded text-orange-500 focus:ring-orange-500">
+                                <span>เติมคำลงในช่องว่าง (Fill in the blanks)</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer">
+                                <input type="checkbox" name="qType" value="จับคู่ภาพกับคำศัพท์ (Matching)" class="w-5 h-5 rounded text-orange-500 focus:ring-orange-500">
+                                <span>จับคู่ภาพกับคำศัพท์ (Matching)</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer">
+                                <input type="checkbox" name="qType" value="ถูกหรือผิด (True/False)" class="w-5 h-5 rounded text-orange-500 focus:ring-orange-500">
+                                <span>ถูกหรือผิด (True/False)</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer">
+                                <input type="checkbox" name="qType" value="เรียงลำดับขั้นตอน/เหตุการณ์ (Sequencing)" class="w-5 h-5 rounded text-orange-500 focus:ring-orange-500">
+                                <span>เรียงลำดับขั้นตอน/เหตุการณ์ (Sequencing)</span>
+                            </label>
+                            <div class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50">
+                                <input type="checkbox" name="qType" value="other" id="qTypeOtherCheck" class="w-5 h-5 rounded text-orange-500 focus:ring-orange-500">
+                                <span class="whitespace-nowrap">อื่นๆ:</span>
+                                <input type="text" id="qTypeOtherText" class="w-full border-b border-gray-300 focus:border-orange-500 focus:ring-0 p-1 text-sm bg-transparent" placeholder="ระบุรูปแบบอื่นๆ" onclick="document.getElementById('qTypeOtherCheck').checked = true;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. [Y] Your Style -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="bg-purple-50 px-6 py-4 border-b border-purple-100 flex items-center gap-3">
+                    <span class="bg-purple-600 text-white font-bold w-8 h-8 rounded-full flex items-center justify-center">Y</span>
+                    <h2 class="text-xl font-semibold text-purple-800">Your Style: สไตล์และการตกแต่ง</h2>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="style" value="Colorful & Fun: สีสันสดใส เน้นตัวการ์ตูน สำหรับเด็ก" class="w-5 h-5 mt-0.5 text-purple-600 focus:ring-purple-500" required>
+                            <div>
+                                <span class="block font-medium">Colorful & Fun</span>
+                                <span class="text-sm text-gray-500">สีสันสดใส เน้นตัวการ์ตูน สำหรับเด็ก</span>
+                            </div>
+                        </label>
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="style" value="Minimalist: เรียบง่าย สะอาดตา เน้นเนื้อหา" class="w-5 h-5 mt-0.5 text-purple-600 focus:ring-purple-500">
+                            <div>
+                                <span class="block font-medium">Minimalist</span>
+                                <span class="text-sm text-gray-500">เรียบง่าย สะอาดตา เน้นเนื้อหา</span>
+                            </div>
+                        </label>
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="style" value="Gamified: สไตล์หน้าจอเกม ย้อนยุค หรือแนวผจญภัย" class="w-5 h-5 mt-0.5 text-purple-600 focus:ring-purple-500">
+                            <div>
+                                <span class="block font-medium">Gamified</span>
+                                <span class="text-sm text-gray-500">สไตล์หน้าจอเกม ย้อนยุค หรือแนวผจญภัย</span>
+                            </div>
+                        </label>
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="style" value="Nature & Soft: โทนสีธรรมชาติ พาสเทล ดูสบายตา" class="w-5 h-5 mt-0.5 text-purple-600 focus:ring-purple-500">
+                            <div>
+                                <span class="block font-medium">Nature & Soft</span>
+                                <span class="text-sm text-gray-500">โทนสีธรรมชาติ พาสเทล ดูสบายตา</span>
+                            </div>
+                        </label>
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="style" value="Professional: ทางการ ดูน่าเชื่อถือ สำหรับเด็กโต" class="w-5 h-5 mt-0.5 text-purple-600 focus:ring-purple-500">
+                            <div>
+                                <span class="block font-medium">Professional</span>
+                                <span class="text-sm text-gray-500">ทางการ ดูน่าเชื่อถือ สำหรับเด็กโต</span>
+                            </div>
+                        </label>
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="style" value="Print-Friendly: เน้นขาวดำ ประหยัดหมึกพิมพ์" class="w-5 h-5 mt-0.5 text-purple-600 focus:ring-purple-500">
+                            <div>
+                                <span class="block font-medium">Print-Friendly</span>
+                                <span class="text-sm text-gray-500">เน้นขาวดำ ประหยัดหมึกพิมพ์</span>
+                            </div>
+                        </label>
+                        <div class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 focus-within:ring-1 focus-within:ring-purple-500 focus-within:border-purple-500 transition col-span-1 md:col-span-2">
+                            <input type="radio" name="style" value="other" id="styleOtherRadio" class="w-5 h-5 text-purple-600 focus:ring-purple-500">
+                            <span class="whitespace-nowrap font-medium">อื่นๆ:</span>
+                            <input type="text" id="styleOtherText" class="w-full border-none focus:ring-0 p-0 text-gray-700 bg-transparent" placeholder="ระบุสไตล์ที่ต้องการ" onclick="document.getElementById('styleOtherRadio').checked = true;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. [G] Game Mechanics -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="bg-rose-50 px-6 py-4 border-b border-rose-100 flex items-center gap-3">
+                    <span class="bg-rose-600 text-white font-bold w-8 h-8 rounded-full flex items-center justify-center">G</span>
+                    <h2 class="text-xl font-semibold text-rose-800">Game Mechanics: รูปแบบและกลไกของเกม</h2>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar">
+                        <!-- 1 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมตอบคำถาม / Quiz Game" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500" required>
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมตอบคำถาม / Quiz Game</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับการเรียนรู้ การทดสอบความรู้ หรือกิจกรรมอบรม</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Multiple Choice, True/False, Fill in the Blank, Timed Quiz, Personality Quiz, Trivia Battle, Kahoot-style, Adaptive Quiz</span>
+                            </div>
+                        </label>
+                        <!-- 2 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมจับคู่ / Matching Game" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมจับคู่ / Matching Game</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับคำศัพท์ ความหมาย รูปภาพ แนวคิด หรือหมวดหมู่</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: จับคู่คำกับความหมาย, จับคู่รูปภาพกับชื่อ, Memory Card Game, Drag and Drop Matching, Match the Pairs, Classification Game</span>
+                            </div>
+                        </label>
+                        <!-- 3 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมลากวาง / Drag-and-Drop Game" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมลากวาง / Drag-and-Drop Game</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับเว็บเพื่อการศึกษา การฝึกทักษะ หรือ Simulation เบื้องต้น</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: ลากคำตอบไปใส่ช่อง, ลากชิ้นส่วนประกอบภาพ, ลากลำดับขั้นตอน, ลากวัตถุไปยังตำแหน่ง, Sorting Game, Build-a-System</span>
+                            </div>
+                        </label>
+                        <!-- 4 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมผจญภัยแบบเลือกทาง / Interactive Story Game" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมผจญภัยแบบเลือกทาง</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับการเล่าเรื่อง การเรียนรู้สถานการณ์ หรือบทเรียนเชิงจริยธรรม</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Choose Your Own Adventure, Branching Scenario, Role-play Simulation, Decision-based Story, Mystery Investigation, Visual Novel</span>
+                            </div>
+                        </label>
+                        <!-- 5 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมจำลองสถานการณ์ / Simulation Game" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมจำลองสถานการณ์ / Simulation Game</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับการฝึกตัดสินใจ การทดลอง หรือการเรียนรู้ระบบซับซ้อน</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Business, Classroom Management, Medical Case, Emergency Response, Science Lab, Financial Planning, Policy Decision</span>
+                            </div>
+                        </label>
+                        <!-- 6 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมปริศนา / Puzzle Game" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมปริศนา / Puzzle Game</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับการฝึกคิด วิเคราะห์ และแก้ปัญหา</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Crossword, Word Search, Sudoku, Logic Puzzle, Jigsaw Puzzle, Escape Room Puzzle, Code-breaking, Pattern Recognition</span>
+                            </div>
+                        </label>
+                        <!-- 7 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมสะสมคะแนน / Score-based Challenge" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมสะสมคะแนน / Score-based Challenge</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับกิจกรรมแข่งขันหรือ gamification</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Click Challenge, Speed Challenge, Accuracy Challenge, Reaction Time Game, Combo Score Game, Leaderboard, Streak-based</span>
+                            </div>
+                        </label>
+                        <!-- 8 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมแพลตฟอร์ม / Platformer Game" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมแพลตฟอร์ม / Platformer Game</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับเกมแอ็กชัน 2D บนเว็บ</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: วิ่ง กระโดด เก็บไอเทม, Avoid Obstacles, Side-scrolling Adventure, Endless Runner, Maze Platformer, Collect-and-Escape</span>
+                            </div>
+                        </label>
+                        <!-- 9 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมเขาวงกต / Maze Game" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมเขาวงกต / Maze Game</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับการนำทาง การแก้ปัญหา หรือเกมฝึกตรรกะ</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Classic Maze, Timed Maze, Treasure Maze, Escape Maze, Maze with Questions, Maze with Enemies, Pathfinding Puzzle</span>
+                            </div>
+                        </label>
+                        <!-- 10 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมวางแผน / Strategy Game" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมวางแผน / Strategy Game</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับการคิดเชิงระบบและการตัดสินใจ</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Turn-based Strategy, Resource Management, Tower Defense, Territory Control, Card Strategy, City Planning, Risk Management</span>
+                            </div>
+                        </label>
+                        <!-- 11 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมการ์ด / Card Game" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมการ์ด / Card Game</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับการเรียนรู้แบบสุ่ม การแข่งขัน หรือการวางแผน</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Flashcard Game, Memory Card, Battle Card Game, Deck-building Game, Scenario Card Game, Question Card Challenge, Matching Card</span>
+                            </div>
+                        </label>
+                        <!-- 12 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมกระดานออนไลน์ / Board Game" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมกระดานออนไลน์ / Board Game</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับกิจกรรมกลุ่มหรือการเรียนรู้แบบ multiplayer</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Dice-based Board Game, Snakes and Ladders แบบตอบคำถาม, Monopoly-style, Path Progression, Turn-based, Cooperative</span>
+                            </div>
+                        </label>
+                        <!-- 13 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกม Multiplayer บนเว็บ" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกม Multiplayer บนเว็บ</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับการแข่งขันหรือทำงานร่วมกันแบบเรียลไทม์</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Real-time Quiz Battle, Team Challenge, Collaborative Puzzle, Online Board Game, Voting Game, Debate Game, Classroom Competition</span>
+                            </div>
+                        </label>
+                        <!-- 14 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมแนว Escape Room" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมแนว Escape Room</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับการเรียนรู้แบบภารกิจหรือกิจกรรมกลุ่ม</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Digital Escape Room, Find the Clue, Unlock the Password, Solve Sequential Puzzles, Mystery Room, Mission-based Learning</span>
+                            </div>
+                        </label>
+                        <!-- 15 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมฝึกภาษา / Language Learning Game" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมฝึกภาษา / Language Learning</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับคำศัพท์ ไวยากรณ์ การอ่าน และการฟัง</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Vocabulary Matching, Sentence Builder, Word Scramble, Listening Quiz, Pronunciation Challenge, Grammar Correction, Dialogue Choice</span>
+                            </div>
+                        </label>
+                        <!-- 16 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมแนว AR/Camera Interactive" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมแนว AR/Camera Interactive</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับเว็บที่ใช้กล้องหรือ WebAR</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Face Filter Game, Object Detection Game, AR Treasure Hunt, Camera Motion, Gesture Control Game, Scan-and-Answer</span>
+                            </div>
+                        </label>
+                        <!-- 17 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมแนวดนตรี / Rhythm Game" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมแนวดนตรี / Rhythm Game</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับเพลง จังหวะ หรือการฝึกฟัง</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Tap to Beat, Rhythm Matching, Music Quiz, Note Timing Game, Sound Recognition Game</span>
+                            </div>
+                        </label>
+                        <!-- 18 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมแนวสร้างสรรค์ / Creative Sandbox Game" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมแนวสร้างสรรค์ / Creative Sandbox</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับการออกแบบ สร้างชิ้นงาน หรือทดลองไอเดีย</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Build Your Avatar, Design a Room, Create a Poster, Build a Machine, Drawing Challenge, Story Creator, Map Builder</span>
+                            </div>
+                        </label>
+                        <!-- 19 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมเพื่อการประเมิน / Assessment Game" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมเพื่อการประเมิน / Assessment Game</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับการเก็บข้อมูลผู้เรียนหรือผู้ใช้</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Diagnostic Game, Pre-test/Post-test, Scenario-based Assessment, Skill Evaluation, Rubric-based Interactive Task, Competency</span>
+                            </div>
+                        </label>
+                        <!-- 20 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมแนวภารกิจ / Mission-based Game" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมแนวภารกิจ / Mission-based Game</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับบทเรียนหรือกิจกรรมที่ต้องทำหลายขั้นตอน</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Quest Game, Level-based Learning, Badge Collection, Daily Challenge, Task Completion, Learning Journey Game</span>
+                            </div>
+                        </label>
+                        <!-- 21 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมแนว Data Interactive" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมแนว Data Interactive</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับการสอนข้อมูล สถิติ หรือการตัดสินใจจากข้อมูล</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Data Exploration Game, Chart Reading Challenge, Predict the Trend, Budget Allocation, Decision Dashboard, Simulation</span>
+                            </div>
+                        </label>
+                        <!-- 22 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมแนว Point-and-Click" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมแนว Point-and-Click</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับการสำรวจภาพ ฉาก หรือสถานการณ์</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Hidden Object Game, Click to Investigate, Interactive Map, Find the Mistake, Explore the Scene, Interactive Museum</span>
+                            </div>
+                        </label>
+                        <!-- 23 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมแนว Coding / Computational" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมแนว Coding / Computational</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับการสอนเขียนโปรแกรมและตรรกะ</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Block Coding Game, Robot Path Programming, Debugging Challenge, Algorithm Puzzle, Sequence Command Game, If-Else Decision</span>
+                            </div>
+                        </label>
+                        <!-- 24 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมแนวสุขภาพ / Well-being Game" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมแนวสุขภาพ / Well-being Game</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับการฝึกพฤติกรรมหรือสร้างความตระหนัก</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Habit Tracker, Mental Health Scenario, Nutrition Choice Game, Exercise Challenge, Sleep Routine, Stress Management</span>
+                            </div>
+                        </label>
+                        <!-- 25 -->
+                        <label class="flex items-start space-x-3 p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition">
+                            <input type="radio" name="gameType" value="เกมแนว Social Interaction" class="w-5 h-5 mt-0.5 text-rose-600 focus:ring-rose-500">
+                            <div>
+                                <span class="block font-medium text-gray-800">เกมแนว Social Interaction</span>
+                                <span class="text-sm text-gray-500 block mb-1">เหมาะกับกิจกรรมกลุ่ม ห้องเรียน หรือ workshop</span>
+                                <span class="text-xs text-gray-400 block leading-relaxed">ตัวอย่าง: Polling Game, Icebreaker Game, Team Voting Game, Role Assignment Game, Collaborative Brainstorm Game, Peer Review</span>
+                            </div>
+                        </label>
+                        <!-- Other -->
+                        <div class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 focus-within:ring-1 focus-within:ring-rose-500 focus-within:border-rose-500 transition col-span-1 md:col-span-2">
+                            <input type="radio" name="gameType" value="other" id="gameTypeOtherRadio" class="w-5 h-5 text-rose-600 focus:ring-rose-500">
+                            <span class="whitespace-nowrap font-medium">อื่นๆ:</span>
+                            <input type="text" id="gameTypeOtherText" class="w-full border-none focus:ring-0 p-0 text-gray-700 bg-transparent" placeholder="ระบุรูปแบบเกมที่ต้องการ" onclick="document.getElementById('gameTypeOtherRadio').checked = true;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center pt-4 pb-8">
+                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg py-4 px-10 rounded-full shadow-lg hover:shadow-xl transition transform hover:-translate-y-1 flex items-center justify-center gap-2 mx-auto w-full md:w-auto">
+                    <i data-lucide="wand-2"></i>
+                    สร้าง Prompt
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Modal Popup -->
+    <div id="resultModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[90vh]">
+            <!-- Modal Header -->
+            <div class="bg-blue-600 p-4 px-6 flex justify-between items-center text-white shrink-0">
+                <h3 class="text-xl font-bold flex items-center gap-2">
+                    <i data-lucide="check-circle-2"></i> Prompt ของคุณพร้อมแล้ว!
+                </h3>
+                <button type="button" id="closeModalBtn" class="text-blue-100 hover:text-white transition">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="p-6 overflow-y-auto grow">
+                <p class="text-gray-600 mb-4 text-sm">คัดลอกข้อความด้านล่างนี้ไปวางใน AI (เช่น ChatGPT, Claude หรือ Canva AI) เพื่อสร้างเนื้อหาได้เลยครับ</p>
+                <div class="relative group">
+                    <textarea id="promptResult" class="w-full h-64 p-4 bg-gray-50 border border-gray-200 rounded-xl resize-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-gray-800 leading-relaxed text-sm md:text-base font-mono" readonly></textarea>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="bg-gray-50 p-4 border-t flex justify-end gap-3 shrink-0">
+                <button type="button" id="closeModalBtn2" class="px-5 py-2.5 rounded-lg text-gray-600 font-medium hover:bg-gray-200 transition">
+                    ปิดหน้าต่าง
+                </button>
+                <button type="button" id="copyBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-medium flex items-center gap-2 transition shadow-sm">
+                    <span id="copyIconWrapper"><i data-lucide="copy" class="w-5 h-5"></i></span>
+                    <span id="copyBtnText">คัดลอก Prompt</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Elements
+        const form = document.getElementById('promptForm');
+        const modal = document.getElementById('resultModal');
+        const promptResultTextarea = document.getElementById('promptResult');
+        const closeModalBtns = [document.getElementById('closeModalBtn'), document.getElementById('closeModalBtn2')];
+        const copyBtn = document.getElementById('copyBtn');
+        const copyBtnText = document.getElementById('copyBtnText');
+        const copyIconWrapper = document.getElementById('copyIconWrapper');
+
+        // Helper function to get radio value (handling 'other')
+        function getRadioValue(name, otherTextId) {
+            const selected = document.querySelector(`input[name="${name}"]:checked`);
+            if (!selected) return 'ไม่ระบุ';
+            
+            if (selected.value === 'other') {
+                const otherText = document.getElementById(otherTextId).value.trim();
+                return otherText ? otherText : '(ไม่ได้ระบุรายละเอียด)';
+            }
+            return selected.value;
+        }
+
+        // Handle form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // 1. [E] Explain
+            const explain = getRadioValue('explain', 'explainOtherText');
+
+            // 2. [A] Assign
+            const subject = getRadioValue('subject', 'subjectOtherText');
+            const gradeSelected = document.querySelector('input[name="grade"]:checked');
+            const grade = gradeSelected ? gradeSelected.value : 'ไม่ระบุ';
+            const assign = `วิชา ${subject} สำหรับระดับชั้น ${grade}`;
+
+            // 3. [S] Specify
+            const topic = document.getElementById('topic').value.trim() || 'ไม่ระบุ';
+            
+            // Get Checkboxes for Question Types
+            let qTypes = [];
+            document.querySelectorAll('input[name="qType"]:checked').forEach(cb => {
+                if (cb.value === 'other') {
+                    const otherVal = document.getElementById('qTypeOtherText').value.trim();
+                    if (otherVal) qTypes.push(otherVal);
+                } else {
+                    qTypes.push(cb.value);
+                }
+            });
+            const qTypesStr = qTypes.length > 0 ? qTypes.join(', ') : 'ไม่ระบุรูปแบบคำถาม';
+            const specify = `หัวข้อบทเรียน: "${topic}", รูปแบบคำถามที่ต้องการ: ${qTypesStr}`;
+
+            // 4. [Y] Your Style
+            const style = getRadioValue('style', 'styleOtherText');
+
+            // 5. [G] Game Mechanics
+            const gameType = getRadioValue('gameType', 'gameTypeOtherText');
+
+            // Construct Final Prompt
+            const finalPrompt = `คุณคือผู้เชี่ยวชาญด้านการสร้าง Prompt สำหรับ Interactive educational Game โดยใช้ข้อมูลเหล่านี้ในการสร้าง Prompt 
+[1. [E] Explain: รูปแบบทรัพยากรที่ต้องการ]: ${explain} 
+[2. [A] Assign: วิชาและระดับชั้น]: ${assign} 
+[3. [S] Specify: เนื้อหาและรูปแบบคำถาม]: ${specify} 
+[4. [Y] Your Style: สไตล์และการตกแต่ง]: ${style}
+[5. [G] Game Mechanics: รูปแบบและกลไกของเกม]: ${gameType}`;
+
+            // Set text to textarea and show modal
+            promptResultTextarea.value = finalPrompt;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            
+            // Reset copy button state
+            copyBtnText.textContent = 'คัดลอก Prompt';
+            copyBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
+            copyBtn.classList.add('bg-blue-600', 'hover:bg-blue-700');
+            copyIconWrapper.innerHTML = '<i data-lucide="copy" class="w-5 h-5"></i>';
+            lucide.createIcons();
+        });
+
+        // Close Modal Handlers
+        function closeModal() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = ''; // Restore background scrolling
+        }
+
+        closeModalBtns.forEach(btn => btn.addEventListener('click', closeModal));
+
+        // Close modal when clicking outside
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Copy to Clipboard Handler
+        copyBtn.addEventListener('click', function() {
+            // Select the text
+            promptResultTextarea.select();
+            promptResultTextarea.setSelectionRange(0, 99999); // For mobile devices
+
+            try {
+                // Use the older execCommand for better compatibility in iframes
+                const successful = document.execCommand('copy');
+                
+                if(successful) {
+                    // Visual feedback
+                    copyBtnText.textContent = 'คัดลอกสำเร็จ!';
+                    copyBtn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+                    copyBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+                    copyIconWrapper.innerHTML = '<i data-lucide="check" class="w-5 h-5"></i>';
+                    lucide.createIcons();
+
+                    // Reset after 2 seconds
+                    setTimeout(() => {
+                        copyBtnText.textContent = 'คัดลอก Prompt';
+                        copyBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
+                        copyBtn.classList.add('bg-blue-600', 'hover:bg-blue-700');
+                        copyIconWrapper.innerHTML = '<i data-lucide="copy" class="w-5 h-5"></i>';
+                        lucide.createIcons();
+                    }, 2000);
+                } else {
+                    alert('ไม่สามารถคัดลอกได้ กรุณาคัดลอกด้วยตนเอง');
+                }
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+                alert('เบราว์เซอร์ของคุณไม่รองรับการคัดลอกอัตโนมัติ กรุณาคลุมดำแล้วคัดลอกเองครับ');
+            }
+        });
+    </script>
+</body>
+</html>
